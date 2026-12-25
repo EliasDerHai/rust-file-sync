@@ -247,13 +247,11 @@ fn Breadcrumb(
 ) -> impl IntoView {
     view! {
         <div class="flex-center gap-1">
-            <A href="/app/watch-groups" attr:class="btn btn-secondary">"← Back"</A>
             <button
                 class="btn btn-secondary gap-1"
-                on:click=move |_| current_path.set(vec![])
+                on:click=move |_| current_path.update(|curr| {curr.pop();})
             >
-                <HomeIcon />
-                "Root"
+                "Up"
             </button>
             {select_mode
                 .map(|mode| {

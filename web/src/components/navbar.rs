@@ -1,6 +1,5 @@
 use leptos::prelude::*;
 use leptos_router::components::A;
-use leptos_router::hooks::use_location;
 
 use crate::components::MenuIcon;
 use crate::sse::{ConnectionStatus, ConnectionStatusSignal};
@@ -8,17 +7,11 @@ use crate::sse::{ConnectionStatus, ConnectionStatusSignal};
 #[component]
 pub fn Navbar() -> impl IntoView {
     let open = RwSignal::new(false);
-    let location = use_location();
-    // collapse the drawer after every navigation
-    Effect::new(move |_| {
-        location.pathname.track();
-        open.set(false);
-    });
 
     view! {
         <nav class="navbar" class:open=open>
             <A href="/app/" attr:class="brand">"File Sync - Admin"</A>
-            <div class="nav-links">
+            <div class="nav-links" on:click=move |_| open.set(false)>
                 <A href="/app/clients">"Clients"</A>
                 <A href="/app/watch-groups">"Watch Groups"</A>
                 <A href="/app/links">"Links"</A>

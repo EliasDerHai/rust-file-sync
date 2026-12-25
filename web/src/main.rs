@@ -21,10 +21,10 @@ fn App() -> impl IntoView {
             <components::Navbar />
             <main>
                 <Routes fallback=|| view! { <div class="container"><h1>"Page not found"</h1></div> }>
-                    <Route path=path!("/") view=pages::ClientsPage />
-                    <Route path=path!("/clients") view=pages::ClientsPage />
+                    <Route path=path!("/") view=pages::WatchGroupsPage />
                     <Route path=path!("/watch-groups") view=pages::WatchGroupsPage />
                     <Route path=path!("/watch-groups/:id") view=pages::WatchGroupFilesPage />
+                    <Route path=path!("/clients") view=pages::ClientsPage />
                     <Route path=path!("/links") view=pages::LinksPage />
                     <Route path=path!("/share") view=pages::ShareLinkPage />
                     <Route path=path!("/locations") view=pages::LocationsPage />
